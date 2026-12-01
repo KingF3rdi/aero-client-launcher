@@ -20,7 +20,7 @@ export function HeaderBar({ activeTab, onOpen }: { activeTab: string; onOpen: (i
         Aero Client
       </span>
 
-      <nav aria-label="Seiten" className="flex items-center gap-0.5 p-1 rounded-xl bg-[#141416] border border-white/[0.07]">
+      <nav aria-label="Seiten" className="flex items-center gap-0.5 p-1 rounded-xl surface">
         {PAGES.map((p) => (
           <button
             key={p.id}
@@ -29,7 +29,7 @@ export function HeaderBar({ activeTab, onOpen }: { activeTab: string; onOpen: (i
             aria-current={activeTab === p.id ? "page" : undefined}
             className={clsx(
               "h-8 flex items-center gap-1.5 px-2.5 rounded-lg text-[12.5px] font-medium cursor-pointer transition-colors",
-              activeTab === p.id ? "bg-white/[0.11] text-white" : "text-white/60 hover:text-white hover:bg-white/[0.05]",
+              activeTab === p.id ? "bg-white/[0.11] text-white" : "text-white/75 hover:text-white hover:bg-white/[0.06]",
             )}
           >
             <Icon icon={p.icon} width={15} height={15} />

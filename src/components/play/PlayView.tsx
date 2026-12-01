@@ -87,7 +87,7 @@ export function PlayView({ onOpen, onAddInstance }: { onOpen: (id: string) => vo
         <div ref={pickerRef} className="relative">
           <InfoCard icon="box" label="Version" value={selected ? `Fabric ${selected.mcVersion}` : "Profil wählen"} onClick={() => setPicker((v) => !v)} />
           {picker && (
-            <div className="absolute right-0 top-full mt-2 z-20 w-64 rounded-xl border border-white/10 bg-[#141416] max-h-72 overflow-y-auto shadow-[0_16px_40px_rgba(0,0,0,.6)]">
+            <div className="absolute right-0 top-full mt-2 z-20 w-64 rounded-xl border border-white/15 bg-[#141416]/95 backdrop-blur-xl max-h-72 overflow-y-auto shadow-[0_16px_40px_rgba(0,0,0,.6)]">
               {instances.map((i) => (
                 <button
                   key={i.id}
@@ -127,12 +127,12 @@ export function PlayView({ onOpen, onAddInstance }: { onOpen: (id: string) => vo
         <Icon icon={busy || running ? "stop-bold" : "play-bold"} width={15} height={15} />
         {busy ? "Abbrechen" : running ? "Stop" : "Spielen"}
       </button>
-      <p className={clsx("mt-2.5 mb-0 text-[12px] h-4", launch.phase === "error" && isThisLaunching ? "text-danger" : "text-white/50")}>
+      <p className={clsx("mt-2.5 mb-0 text-[12px] h-4", launch.phase === "error" && isThisLaunching ? "text-danger" : "text-white/70")}>
         {status ?? (selected ? `Startet ${selected.name} mit Aero Client` : "")}
       </p>
 
       {/* Quick join: with an address here, Spielen goes straight onto that server. */}
-      <label className="mt-4 flex items-center gap-2 h-8 w-72 px-3 rounded-lg border border-white/[0.07] text-white/45 focus-within:border-white/25">
+      <label className="mt-4 flex items-center gap-2 h-8 w-72 px-3 rounded-lg surface text-white/65 focus-within:border-white/30">
         <Icon icon="server" width={13} height={13} />
         <input
           value={server}
@@ -140,7 +140,7 @@ export function PlayView({ onOpen, onAddInstance }: { onOpen: (id: string) => vo
           list="recent-servers"
           spellCheck={false}
           placeholder="Direkt auf einen Server (optional)"
-          className="flex-1 min-w-0 bg-transparent text-[12px] text-white placeholder:text-white/40 focus:outline-none"
+          className="flex-1 min-w-0 bg-transparent text-[12px] text-white placeholder:text-white/60 focus:outline-none"
         />
         <datalist id="recent-servers">
           {recent.map((s) => (
@@ -200,7 +200,7 @@ function StatusBar() {
   }, []);
 
   return (
-    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 h-7 px-3.5 rounded-full bg-[#141416] border border-white/[0.07] text-[11.5px] text-white/60 whitespace-nowrap">
+    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 h-7 px-3.5 rounded-full surface text-[11.5px] text-white/80 whitespace-nowrap">
       <span className="flex items-center gap-1.5">
         <i className="w-1.5 h-1.5 rounded-full bg-green inline-block" />
         {online === null ? "–" : `${online.toLocaleString("de-DE")} online`}
@@ -217,13 +217,13 @@ function InfoCard({ icon, label, value, onClick }: { icon: string; label: string
   return (
     <button
       onClick={onClick}
-      className="w-full h-[5.5rem] flex flex-col items-start justify-between p-3 rounded-xl bg-[#141416] border border-white/[0.07] hover:border-white/20 hover:bg-[#18181b] text-left cursor-pointer transition-colors"
+      className="w-full h-[5.5rem] flex flex-col items-start justify-between p-3 rounded-xl surface surface-hover text-left cursor-pointer transition-colors"
     >
       <span className="w-7 h-7 flex items-center justify-center rounded-md bg-white/[0.06] text-white/85">
         <Icon icon={icon} width={15} height={15} />
       </span>
       <span className="min-w-0 w-full">
-        <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/45">{label}</span>
+        <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/65">{label}</span>
         <span className="block text-[13px] font-medium text-white truncate">{value}</span>
       </span>
     </button>

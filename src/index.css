@@ -2,28 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Inter (OFL, see assets/fonts/Inter-LICENSE.txt) - the same smooth font the Aero Client mod uses
-   in its menus, bundled locally so it works offline. */
-@font-face {
-  font-family: "Inter";
-  src: url("./assets/fonts/Inter-Medium.ttf") format("truetype");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
+/* Text: the Windows UI font. It is hinted for the screen and has real weights, so small and bold text stays
+   crisp (the single unhinted Inter file before rendered grainy at 10-13px and faked every weight). */
 :root {
   --accent: 79 142 255;
   --accent-hex: #4f8eff;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  /* Solid panels (Optionen -> Hintergrund -> Glas-Look off). */
+  --surface: #141416;
+  --surface-hover: #1a1a1d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-hover: rgba(255, 255, 255, 0.2);
+  --blur: none;
+}
+
+/* Glass panels: see-through with a blur of what is behind and a brighter rim. */
+:root[data-style="glass"] {
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.13);
+  --line-hover: rgba(255, 255, 255, 0.3);
+  --blur: blur(20px) saturate(150%);
+}
+
+@layer components {
+  /* Every card, bar and pill on the home and in the title bar. */
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: var(--blur);
+  }
+  .surface-hover:hover {
+    background: var(--surface-hover);
+    border-color: var(--line-hover);
+  }
 }
 
 .font-mc {
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 
 /* Small caps label (section titles, nav captions, button text). */
 .label-mc {
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -45,8 +68,8 @@ body,
   height: 100%;
   margin: 0;
   background: #0b0b0d;
-  color: #eceaf2;
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  color: #f4f4f6;
+  font-family: var(--font-ui);
 }
 
 * {

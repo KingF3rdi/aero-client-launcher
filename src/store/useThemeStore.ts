@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type BackgroundEffect = "dusk" | "particles" | "grid" | "plain";
+export type BackgroundEffect = "glow" | "dusk" | "particles" | "grid" | "plain";
 
 interface ThemeState {
   accent: string;
@@ -8,6 +8,8 @@ interface ThemeState {
   /** Minimize the launcher window once the game has started. */
   minimizeOnLaunch: boolean;
   background: BackgroundEffect;
+  /** Glass look (see-through, blurred panels) instead of solid dark panels. */
+  glass: boolean;
   set: (patch: Partial<Omit<ThemeState, "set">>) => void;
 }
 
@@ -22,16 +24,18 @@ const DEFAULTS = {
   accent: "#4f8eff",
   animations: true,
   minimizeOnLaunch: false,
-  background: "plain" as BackgroundEffect,
+  background: "glow" as BackgroundEffect,
+  glass: true,
 };
 
 function load(): typeof DEFAULTS {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    // Monochrome redesign: everyone starts once on the plain dark background; a later pick sticks.
-    if (saved.look !== 3) {
-      saved.look = 3;
-      saved.background = "plain";
+    // Glass redesign: everyone starts once on glass over the glow background; a later pick sticks.
+    if (saved.look !== 4) {
+      saved.look = 4;
+      saved.background = "glow";
+      saved.glass = true;
     }
     return { ...DEFAULTS, ...saved };
   } catch {
@@ -48,6 +52,11 @@ export function applyAccent(hex: string) {
   root.setProperty("--accent-hex", hex);
 }
 
+/** Glass or solid panels: index.css switches the .surface colors and blur on this attribute. */
+export function applyGlass(glass: boolean) {
+  document.documentElement.dataset.style = glass ? "glass" : "solid";
+}
+
 export const useThemeStore = create<ThemeState>((setState, get) => ({
   ...load(),
   set: (patch) => {
@@ -59,7 +68,9 @@ export const useThemeStore = create<ThemeState>((setState, get) => ({
       // storage unavailable: settings just don't persist
     }
     if (patch.accent) applyAccent(patch.accent);
+    if (patch.glass !== undefined) applyGlass(patch.glass);
   },
 }));
 
 applyAccent(useThemeStore.getState().accent);
+applyGlass(useThemeStore.getState().glass);

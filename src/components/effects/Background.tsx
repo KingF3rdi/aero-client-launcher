@@ -10,6 +10,22 @@ export function Background({ count = 60 }: { count?: number }) {
   if (background === "plain") {
     return <div className="absolute inset-0 pointer-events-none bg-[#0b0b0d]" />;
   }
+  if (background === "glow") {
+    // Static soft color fields on near-black: gives glass panels something to blur, costs nothing per frame.
+    return (
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundColor: "#0a0a0d",
+          backgroundImage: [
+            "radial-gradient(38rem 30rem at 18% 22%, rgb(var(--accent) / 0.30), transparent 70%)",
+            "radial-gradient(34rem 28rem at 84% 30%, rgba(139, 92, 246, 0.24), transparent 70%)",
+            "radial-gradient(40rem 26rem at 55% 100%, rgba(20, 184, 166, 0.16), transparent 70%)",
+          ].join(", "),
+        }}
+      />
+    );
+  }
   return (
     <div
       className="absolute inset-0 pointer-events-none"

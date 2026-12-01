@@ -30,6 +30,7 @@ const GROUPS = [
 ];
 
 const EFFECTS: { id: BackgroundEffect; label: string; icon: string }[] = [
+  { id: "glow", label: "Farbschein", icon: "solar:sun-linear" },
   { id: "dusk", label: "Abendhimmel", icon: "solar:sunset-linear" },
   { id: "particles", label: "Partikel", icon: "solar:stars-linear" },
   { id: "grid", label: "Raster", icon: "solar:widget-linear" },
@@ -122,6 +123,7 @@ export function SettingsView() {
       icon: "solar:stars-linear",
       desc: "Wähle den Hintergrund des Launchers.",
       rows: [
+        { label: "Glas-Look", desc: "Durchsichtige, verschwommene Flächen. Aus = deckend dunkel.", control: <Toggle on={theme.glass} onChange={(v) => theme.set({ glass: v })} /> },
         { label: "Animationen", desc: "Bewegte Hintergrund-Effekte.", control: <Toggle on={theme.animations} onChange={(v) => theme.set({ animations: v })} /> },
         {
           label: "",

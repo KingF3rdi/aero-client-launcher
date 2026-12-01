@@ -16,8 +16,8 @@ export default {
         danger: "#e05555",
       },
       fontFamily: {
-        sans: ["Inter", "Segoe UI", "system-ui", "sans-serif"],
-        mc: ["Inter", "Segoe UI", "system-ui", "sans-serif"],
+        sans: ["Segoe UI Variable Text", "Segoe UI", "system-ui", "sans-serif"],
+        mc: ["Segoe UI Variable Text", "Segoe UI", "system-ui", "sans-serif"],
       },
       boxShadow: {
         // The mod marks the selected card with an accent rim, not a glow.
